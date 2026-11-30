@@ -169,6 +169,22 @@ button:focus-visible, a:focus-visible { outline: 1.5px solid var(--ink); outline
 .intro-actions .primary { background: var(--ink); color: var(--paper); }
 .intro-actions button:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 
+.player .pl-min, .player .pl-expand { display: none; }
+
 @media (max-width: 600px) {
   .player { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
+  .player .pl-controls .pl-min { display: grid; }
+
+  /* Minimised: a small square in the corner; the record keeps playing. */
+  .player.min { width: 48px; height: 48px; padding: 0; display: block; }
+  .player.min > :not(.pl-expand) { display: none; }
+  .player.min .pl-expand { display: grid; place-items: center; width: 100%; height: 100%; }
 }
+
+.pl-eq { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.pl-eq i { width: 3px; height: 30%; background: var(--paper); transform-origin: bottom; }
+.player.playing .pl-eq i { height: 100%; animation: eq 0.9s ease-in-out infinite alternate; }
+.player.playing .pl-eq i:nth-child(2) { animation-delay: -0.3s; }
+.player.playing .pl-eq i:nth-child(3) { animation-delay: -0.6s; }
+@keyframes eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .player.playing .pl-eq i { animation: none; height: 70%; } }

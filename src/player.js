@@ -13,6 +13,9 @@ export class Player {
     this.$(".pl-play").addEventListener("click", () => this.toggle());
     this.$(".pl-next").addEventListener("click", () => this.next());
     this.$(".pl-prev").addEventListener("click", () => this.prev());
+    this.$(".pl-min").addEventListener("click", () => this.minimise(true));
+    this.$(".pl-expand").addEventListener("click", () => this.minimise(false));
+    try { if (localStorage.getItem("player-min") === "1") this.minimise(true, false); } catch {}
     this.audio.addEventListener("ended", () => this.next());
     this.audio.addEventListener("error", () => this.failed());
     this.audio.addEventListener("play", () => this.sync());
@@ -89,6 +92,14 @@ export class Player {
     }
     clearTimeout(this._retry);
     this._retry = setTimeout(() => this.next(), 400);
+  }
+
+  // Only hides the player; playback is untouched.
+  minimise(on, focus = true) {
+    this.root.classList.toggle("min", on);
+    this.$(".pl-min").setAttribute("aria-expanded", String(!on));
+    if (focus) (on ? this.$(".pl-expand") : this.$(".pl-min")).focus({ preventScroll: true });
+    try { localStorage.setItem("player-min", on ? "1" : "0"); } catch {}
   }
 
   sync() {
