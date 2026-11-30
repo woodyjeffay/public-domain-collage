@@ -26,7 +26,7 @@ export async function fetchAIC() {
   const p = new URLSearchParams({
     params: JSON.stringify({ query }),
     limit: "100",
-    fields: "id,title,artist_title,date_display,image_id,thumbnail",
+    fields: "id,title,artist_title,date_display,image_id,thumbnail,artwork_type_title",
   });
   const d = await getJSON(`https://api.artic.edu/api/v1/artworks/search?${p}`);
   const iiif = d.config?.iiif_url || "https://www.artic.edu/iiif/2";
@@ -34,6 +34,8 @@ export async function fetchAIC() {
     .filter((a) => a.image_id)
     .map((a) => ({
       kind: "image",
+      // Prints and textiles share the wall's "art" half with paintings.
+      medium: a.artwork_type_title === "Photograph" ? "photo" : "painting",
       src: `${iiif}/${a.image_id}/full/843,/0/default.jpg`,
       aspect: a.thumbnail?.width && a.thumbnail?.height ? a.thumbnail.width / a.thumbnail.height : 1,
       title: a.title,
@@ -45,27 +47,39 @@ export async function fetchAIC() {
 }
 
 // Wikimedia Commons: paintings and photographs filed under 1928–1930.
-const COMMONS_CATS = ["1930 paintings", "1929 paintings", "1928 paintings", "1930 photographs", "1929 photographs"];
+// Every category is drawn from, and a random sample taken from each, so the wall is not
+// always shown the same alphabetical first page.
+const COMMONS_CATS = [1928, 1929, 1930].flatMap((y) => [
+  { cat: `${y} photographs`, medium: "photo", take: 40 },
+  { cat: `${y} paintings`, medium: "painting", take: 30 },
+]);
+
+const commons = (params) => getJSON(
+  `https://commons.wikimedia.org/w/api.php?${new URLSearchParams({ action: "query", format: "json", origin: "*", ...params })}`,
+  { headers: { "Api-User-Agent": "public-domain-collage/1.0" } },
+);
+
+const strip = (s) => (s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
 export async function fetchCommons() {
-  const cats = shuffle([...COMMONS_CATS]).slice(0, 3);
-  const results = await Promise.allSettled(cats.map(async (cat) => {
-    const p = new URLSearchParams({
-      action: "query", format: "json", origin: "*",
-      generator: "categorymembers", gcmtitle: `Category:${cat}`, gcmtype: "file", gcmlimit: "60",
+  const results = await Promise.allSettled(COMMONS_CATS.map(async ({ cat, medium, take }) => {
+    // First the names in the category (cheap), then details for a random handful of them.
+    const list = await commons({ list: "categorymembers", cmtitle: `Category:${cat}`, cmtype: "file", cmlimit: "500" });
+    const titles = shuffle(list.query.categorymembers.map((m) => m.title).filter((t) => /\.(jpe?g|png|tiff?)$/i.test(t)))
+      .slice(0, Math.min(take, 50));
+    if (!titles.length) return [];
+    const d = await commons({
+      titles: titles.join("|"),
       prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "800",
-      iiextmetadatafilter: "Artist|ObjectName|DateTimeOriginal",
-    });
-    const d = await getJSON(`https://commons.wikimedia.org/w/api.php?${p}`, {
-      headers: { "Api-User-Agent": "public-domain-collage/1.0" },
+      iiextmetadatafilter: "Artist|ObjectName",
     });
     return Object.values(d.query?.pages || {}).flatMap((pg) => {
       const ii = pg.imageinfo?.[0];
-      if (!ii?.thumburl || !/\.(jpe?g|png)$/i.test(pg.title)) return [];
+      if (!ii?.thumburl) return [];
       const meta = ii.extmetadata || {};
-      const strip = (s) => (s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
       return [{
         kind: "image",
+        medium,
         src: ii.thumburl,
         aspect: ii.width / ii.height,
         title: strip(meta.ObjectName?.value) || pg.title.replace(/^File:|\.\w+$/g, ""),

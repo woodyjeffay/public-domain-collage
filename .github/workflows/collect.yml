@@ -1,0 +1,38 @@
+name: Collect films and poems
+
+# Weekly, and on 1 January when a new year of work enters the public domain.
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+    - cron: "17 6 1 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Each collector leaves its file unchanged if it fails, so one failing does not stop the other.
+      - run: node scripts/collect-films.mjs
+        continue-on-error: true
+      - run: node scripts/collect-poems.mjs
+        continue-on-error: true
+      - name: Commit if a list changed
+        run: |
+          # The collection date changes every run; commit only when the contents do.
+          if git diff --quiet -I '"collected"' -- data/films.json data/poems.json; then
+            echo "No change to the lists."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/films.json data/poems.json
+          git commit -m "Update collected films and poems"
+          git push

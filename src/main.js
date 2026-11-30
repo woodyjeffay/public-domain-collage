@@ -7,6 +7,7 @@ import { FILMS } from "../data/films.js";
 const $ = (s) => document.querySelector(s);
 const images = [];
 const films = [];
+const texts = shuffle([...TEXTS]);
 const player = new Player($("#player"));
 
 // Films are collected weekly into data/films.json; the hand-picked list stands in if that fails.
@@ -18,11 +19,13 @@ fetch("data/films.json")
     films.push(...shuffle(list.map((f) => ({ ...f, kind: "film", via: "Internet Archive" }))));
   });
 
-const collage = new Collage($("#wall"), {
-  images,
-  films,
-  texts: shuffle([...TEXTS]),
-});
+// Lines of poetry are collected weekly from Wikisource and join the hand-picked passages.
+fetch("data/poems.json")
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((d) => texts.push(...shuffle(d.texts)))
+  .catch(() => {});
+
+const collage = new Collage($("#wall"), { images, films, texts });
 
 // Images arrive from two museums; start the wall as soon as either answers.
 const load = (p, name) => p.then((items) => {

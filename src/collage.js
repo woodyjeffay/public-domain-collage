@@ -5,6 +5,11 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const PHOTO_SHARE = 0.4;
+
+// The same work can reach the wall from two sources; its file or its words identify it.
+const key = (item) => item.src || item.text;
+
 // Spans a print can take, in cells.
 const SPANS = [[1, 1], [2, 1], [1, 2], [2, 2], [3, 2], [2, 3], [3, 3]];
 
@@ -17,6 +22,9 @@ export class Collage {
     this.running = false;
     this.videos = 0;
     this.textsUp = 0;
+    // Works on the wall or loading for it, by key: none may appear twice at once.
+    this.busy = new Set();
+    // Works shown lately, oldest first: these are passed over while others are free.
     this.recent = [];
     this.layout();
     addEventListener("resize", () => {
@@ -67,23 +75,34 @@ export class Collage {
   step() {
     const r = Math.random();
     const { images, films, texts } = this.pools;
-    if (texts.length && this.textsUp < 2 && r < 0.14) return this.placeText(pick(texts));
+    if (texts.length && this.textsUp < 2 && r < 0.14) return this.placeText(this.fresh(texts));
     if (this.fill > 0.72) return;
     if (films.length && this.videos < 2 && r < 0.3) return this.placeFilm(this.fresh(films));
-    if (images.length) return this.placeImage(this.fresh(images));
+    if (images.length) return this.placeImage(this.fresh(this.byMedium(images)));
   }
 
-  // Avoid showing the same work twice within a short span.
+  // Photographs and paintings in about a 2:3 ratio, whatever the sources supply.
+  byMedium(images) {
+    const want = Math.random() < PHOTO_SHARE ? "photo" : "painting";
+    const pool = images.filter((i) => i.medium === want);
+    return pool.length ? pool : images;
+  }
+
+  // A work not on the wall now, and if possible not seen lately; null if every one is up.
   fresh(pool) {
-    for (let i = 0; i < 8; i++) {
-      const item = pick(pool);
-      if (!this.recent.includes(item)) {
-        this.recent.push(item);
-        if (this.recent.length > Math.min(30, pool.length * 0.6)) this.recent.shift();
-        return item;
-      }
-    }
-    return pick(pool);
+    const free = pool.filter((i) => !this.busy.has(key(i)));
+    if (!free.length) return null;
+    const unseen = free.filter((i) => !this.recent.includes(key(i)));
+    const item = pick(unseen.length ? unseen : free);
+    this.recent.push(key(item));
+    if (this.recent.length > 60) this.recent.shift();
+    return item;
+  }
+
+  // Free a tile that never made it onto the wall.
+  drop(tile) {
+    this.release(tile);
+    this.busy.delete(key(tile.item));
   }
 
   // Free rectangles for a span, as [row, col].
@@ -169,28 +188,32 @@ export class Collage {
       tile.el.remove();
       tile.onGone?.();
       this.tiles.delete(tile);
+      this.busy.delete(key(tile.item));
       this.onChange();
     }, 2200);
   }
 
   placeImage(item) {
+    if (!item) return;
     const box = this.fit(item.aspect || 1);
     if (!box) return;
     const tile = { item, kind: "image" };
     this.claim(box, tile);
+    this.busy.add(key(item));
     const img = new Image();
     img.decoding = "async";
     img.alt = `${item.title}, ${item.author}`;
     img.onload = () => {
-      if (!this.running) return this.release(tile);
+      if (!this.running) return this.drop(tile);
       tile.el = this.frame(box, "image");
+      tile.el.dataset.medium = item.medium || "";
       // A cut print: the crop wanders a little from the centre.
       img.style.objectPosition = `${rand(30, 70)}% ${rand(25, 60)}%`;
       tile.el.append(img, this.caption(item));
       this.show(tile, rand(9000, 17000));
     };
     img.onerror = () => {
-      this.release(tile);
+      this.drop(tile);
       const pool = this.pools.images;
       const i = pool.indexOf(item);
       if (i >= 0) pool.splice(i, 1);
@@ -199,10 +222,12 @@ export class Collage {
   }
 
   placeFilm(item) {
+    if (!item) return;
     const box = this.fit(4 / 3);
     if (!box) return;
     const tile = { item, kind: "film" };
     this.claim(box, tile);
+    this.busy.add(key(item));
     this.videos++;
     const v = document.createElement("video");
     Object.assign(v, { muted: true, playsInline: true, preload: "auto", loop: false });
@@ -211,12 +236,12 @@ export class Collage {
     const start = rand(15, Math.max(20, item.length - 30));
     v.src = `${item.src}#t=${start.toFixed(1)}`;
     let shown = false;
-    const fail = setTimeout(() => { if (!shown) { this.release(tile); this.videos--; v.removeAttribute("src"); v.load(); } }, 15000);
+    const fail = setTimeout(() => { if (!shown) { this.drop(tile); this.videos--; v.removeAttribute("src"); v.load(); } }, 15000);
     v.addEventListener("playing", () => {
       if (shown) return;
       shown = true;
       clearTimeout(fail);
-      if (!this.running) { this.release(tile); this.videos--; return; }
+      if (!this.running) { this.drop(tile); this.videos--; return; }
       tile.el = this.frame(box, "film");
       tile.el.append(v, this.caption(item));
       tile.onGone = () => { v.pause(); v.removeAttribute("src"); v.load(); };
@@ -230,6 +255,8 @@ export class Collage {
   }
 
   placeText(item) {
+    if (!item) return;
+    this.busy.add(key(item));
     const w = Math.min(this.cols, item.text.length > 90 ? 3 : 2), h = Math.min(this.rows, 2);
     const box = { r: Math.floor(rand(0, this.rows - h + 1)), c: Math.floor(rand(0, this.cols - w + 1)), w, h };
     const tile = { item, kind: "text" };
