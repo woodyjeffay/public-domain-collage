@@ -19,6 +19,8 @@ Under US law, works published in 1930 entered the public domain on 1 January 202
 | Poetry | [Wikisource](https://en.wikisource.org/) | Collected weekly into `data/poems.json` |
 | Text | Books, poems, and songs of 1928–1930 | Hand-picked passages in `data/texts.js` |
 
+Passages of text (books, poems, songs) are switched off for now: set `SHOW_TEXT` in `src/main.js` to `true` to show them again. The poem collector keeps running, so its list stays current.
+
 Every source fails quietly: the wall shows whatever answers.
 
 ## Run it

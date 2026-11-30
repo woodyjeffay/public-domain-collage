@@ -4,10 +4,13 @@ import { fetchAIC, fetchCommons, shuffle } from "./sources.js";
 import { TEXTS } from "../data/texts.js";
 import { FILMS } from "../data/films.js";
 
+// Passages from books, poems, and songs are switched off for now; set to true to bring them back.
+const SHOW_TEXT = false;
+
 const $ = (s) => document.querySelector(s);
 const images = [];
 const films = [];
-const texts = shuffle([...TEXTS]);
+const texts = SHOW_TEXT ? shuffle([...TEXTS]) : [];
 const player = new Player($("#player"));
 
 // Films are collected weekly into data/films.json; the hand-picked list stands in if that fails.
@@ -20,10 +23,12 @@ fetch("data/films.json")
   });
 
 // Lines of poetry are collected weekly from Wikisource and join the hand-picked passages.
-fetch("data/poems.json")
-  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then((d) => texts.push(...shuffle(d.texts)))
-  .catch(() => {});
+if (SHOW_TEXT) {
+  fetch("data/poems.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => texts.push(...shuffle(d.texts)))
+    .catch(() => {});
+}
 
 const collage = new Collage($("#wall"), { images, films, texts });
 
