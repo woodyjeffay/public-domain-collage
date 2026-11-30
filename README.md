@@ -50,5 +50,4 @@ npx vercel --prod --name public-domain-collage
 
 - **Space**: play or pause the record
 - **← / →**: back or skip
-- **Hold**: freeze the wall
-- **About**: sources, and a list of everything on the wall
+- Hover over a print or clip for its title, maker, and year
