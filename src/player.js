@@ -9,6 +9,8 @@ export class Player {
     this.queue = [];
     this.history = [];
     this.index = -1;
+    // Counts loads, so a load overtaken by a newer one (a quick skip) is ignored rather than failed.
+    this.loadId = 0;
     this.$ = (s) => root.querySelector(s);
     this.$(".pl-play").addEventListener("click", () => this.toggle());
     this.$(".pl-next").addEventListener("click", () => this.next());
@@ -17,7 +19,10 @@ export class Player {
     this.$(".pl-expand").addEventListener("click", () => this.minimise(false));
     try { if (localStorage.getItem("player-min") === "1") this.minimise(true, false); } catch {}
     this.audio.addEventListener("ended", () => this.next());
-    this.audio.addEventListener("error", () => this.failed());
+    // A real error on the record now playing; ignore the error a cancelled load can leave behind.
+    this.audio.addEventListener("error", () => {
+      if (this.audio.error && this.audio.src) this.failed(this.loadId);
+    });
     this.audio.addEventListener("play", () => this.sync());
     this.audio.addEventListener("pause", () => this.sync());
     this.audio.addEventListener("timeupdate", () => {
@@ -41,17 +46,24 @@ export class Player {
   }
 
   async load(track, autoplay = true) {
+    const id = ++this.loadId;
+    clearTimeout(this._retry);
     this.track = track;
     this.render();
     this.root.classList.add("loading");
     try {
-      this.audio.src = await resolveAudio(track);
+      const src = await resolveAudio(track);
+      if (id !== this.loadId) return;
+      this.audio.src = src;
       if (autoplay) await this.audio.play();
     } catch (e) {
-      if (e.name === "NotAllowedError") this.sync();
-      else return this.failed();
+      if (id !== this.loadId) return;
+      // A play request cut short by a newer load is not a broken record.
+      if (e.name === "AbortError") return;
+      if (e.name === "NotAllowedError") return this.sync();
+      return this.failed(id);
     } finally {
-      this.root.classList.remove("loading");
+      if (id === this.loadId) this.root.classList.remove("loading");
     }
   }
 
@@ -84,7 +96,9 @@ export class Player {
     else this.audio.pause();
   }
 
-  failed() {
+  failed(id) {
+    // Only the record now loading or playing can fail; anything older has been replaced already.
+    if (id !== this.loadId) return;
     // Drop the broken record and move on.
     if (this.track) {
       const i = this.history.indexOf(this.track);
