@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Domain Collage</title>
+  <meta name="description" content="An always-changing audiovisual collage of paintings, photographs, films, books, and records that have just entered the public domain.">
+  <meta property="og:title" content="Public Domain Collage">
+  <meta property="og:description" content="Paintings, photographs, films, books, and records from 1928–1930, newly free for anyone to use.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9d3c7'/%3E%3Crect x='4' y='4' width='14' height='10' fill='%23161411'/%3E%3Crect x='20' y='4' width='8' height='18' fill='%23a8452e'/%3E%3Crect x='4' y='16' width='14' height='12' fill='%23f3eee3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.artic.edu" crossorigin>
+  <link rel="preconnect" href="https://www.artic.edu">
+  <link rel="preconnect" href="https://archive.org" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="wall" aria-label="Collage of public-domain works"></main>
+
+  <header class="masthead">
+    <h1>Public Domain Collage</h1>
+    <p>Works from 1928–1930, newly free to all</p>
+    <div class="masthead-actions">
+      <button id="about-btn" aria-expanded="false" aria-controls="about">About</button>
+      <button id="hold-btn" aria-pressed="false">Hold</button>
+    </div>
+  </header>
+
+  <aside id="about" aria-label="About">
+    <button id="about-close" aria-label="Close">×</button>
+    <h2>About</h2>
+    <p>Every 1 January, another year of work leaves copyright. In the United States, books, paintings, photographs, and films published in 1930 became free for anyone to use on 1 January 2026, as did sound recordings made in 1925. This wall draws on the last three years of that harvest: works from 1928 to 1930, and records from 1923 to 1925.</p>
+    <p>Prints fade in where the wall has room, stay a while, and give way. Passages from books, poems, and songs of the same years are laid over them. The records play from the Internet Archive’s Great 78 Project.</p>
+    <h3>Sources</h3>
+    <ul class="sources">
+      <li><a href="https://www.artic.edu/open-access/public-api" target="_blank" rel="noopener">Art Institute of Chicago</a> — works marked public domain</li>
+      <li><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> — paintings and photographs of 1928–1930</li>
+      <li><a href="https://archive.org/details/georgeblood" target="_blank" rel="noopener">Internet Archive, Great 78 Project</a> — records of 1923–1925</li>
+      <li><a href="https://archive.org/details/movies" target="_blank" rel="noopener">Internet Archive, Moving Image Archive</a> — films of 1928–1930</li>
+      <li><a href="https://publicdomainreview.org/" target="_blank" rel="noopener">The Public Domain Review</a> — for further browsing</li>
+    </ul>
+    <p class="fine"><span id="count">—</span> works in the current draw. Public-domain status here follows US law; it can differ elsewhere.</p>
+    <h3>On the wall</h3>
+    <ul id="on-wall"></ul>
+  </aside>
+
+  <section id="player" class="player" aria-label="Music player">
+    <div class="pl-meta">
+      <span class="pl-label">Now playing · <span class="pl-year">78 rpm</span></span>
+      <a class="pl-title" target="_blank" rel="noopener">Choose a record</a>
+      <span class="pl-artist">Great 78 Project</span>
+    </div>
+    <div class="pl-controls">
+      <button class="pl-prev" aria-label="Back" disabled><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM14 3v10L6 8z"/></svg></button>
+      <button class="pl-play" aria-label="Play"><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11L13.5 8z"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+      <button class="pl-next" aria-label="Skip"><svg viewBox="0 0 16 16"><path d="M11 3h2v10h-2zM2 3v10l8-5z"/></svg></button>
+    </div>
+    <div class="pl-bar"><i></i></div>
+  </section>
+
+  <div id="intro" role="dialog" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <h2 id="intro-title">Public Domain Collage</h2>
+      <p>Paintings, photographs, films, books, and records that have just left copyright, laid out as a changing wall.</p>
+      <div class="intro-actions">
+        <button id="enter-sound" class="primary">Enter with sound</button>
+        <button id="enter-quiet">Enter quietly</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
