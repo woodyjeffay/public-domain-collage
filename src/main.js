@@ -6,11 +6,26 @@ import { FILMS } from "../data/films.js";
 
 const $ = (s) => document.querySelector(s);
 const images = [];
+const films = [];
 const player = new Player($("#player"));
+
+// Films are collected weekly into data/films.json; the hand-picked list stands in if that fails.
+fetch("data/films.json")
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((d) => d.films)
+  .catch(() => FILMS)
+  .then((list) => {
+    films.push(...shuffle(list.map((f) => ({ ...f, kind: "film", via: "Internet Archive" }))));
+    count();
+  });
+
+function count() {
+  $("#count").textContent = String(images.length + films.length + TEXTS.length);
+}
 
 const collage = new Collage($("#wall"), {
   images,
-  films: FILMS.map((f) => ({ ...f, kind: "film", via: "Internet Archive" })),
+  films,
   texts: shuffle([...TEXTS]),
   onChange: () => renderList(),
 });
@@ -27,7 +42,7 @@ function renderList() {
     const a = li.children[1];
     a.textContent = it.title;
     if (it.link) a.href = it.link; else a.removeAttribute("target");
-    li.children[2].textContent = `${it.author}, ${it.year}`;
+    li.children[2].textContent = [it.author, it.year].filter(Boolean).join(", ");
     return li;
   }));
 }
@@ -35,7 +50,7 @@ function renderList() {
 // Images arrive from two museums; start the wall as soon as either answers.
 const load = (p, name) => p.then((items) => {
   images.push(...shuffle(items));
-  $("#count").textContent = String(images.length + FILMS.length + TEXTS.length);
+  count();
   collage.start();
 }).catch((e) => console.warn(name, e));
 

@@ -141,7 +141,7 @@ export class Collage {
   caption(item) {
     const cap = document.createElement("figcaption");
     cap.innerHTML = `<a href="${item.link}" target="_blank" rel="noopener"></a>`;
-    cap.firstChild.textContent = `${item.title} · ${item.author} · ${item.year}`;
+    cap.firstChild.textContent = [item.title, item.author, item.year].filter(Boolean).join(" · ");
     return cap;
   }
 
