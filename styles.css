@@ -42,12 +42,12 @@ button:focus-visible, a:focus-visible { outline: 1.5px solid var(--ink); outline
   position: absolute;
   overflow: hidden;
   opacity: 0;
-  transform: scale(1.015);
+  transform: rotate(var(--tilt, 0deg)) scale(1.015);
   transition: opacity var(--fade-in) ease, transform 6s ease-out;
   background: #cfc8ba;
 }
-.tile.in { opacity: 1; transform: scale(1); }
-.tile.out { opacity: 0; transition: opacity var(--fade-out) ease; }
+.tile.in { opacity: 1; transform: rotate(var(--tilt, 0deg)) scale(1); }
+.tile.out { opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(1); transition: opacity var(--fade-out) ease; }
 
 .tile img, .tile video {
   display: block;

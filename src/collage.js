@@ -126,15 +126,19 @@ export class Collage {
   }
 
   frame(box, kind) {
-    const gap = 6;
     const el = document.createElement("figure");
     el.className = `tile tile--${kind}`;
+    // Like prints laid by hand: each edge sits a little in from its cells, or now and then
+    // a little over them, and the print is turned a fraction of a degree.
+    const edge = (size) => (Math.random() < 0.15 ? -rand(0, 0.05) : rand(0.02, 0.13)) * size;
+    const [l, r, t, b] = [edge(this.cw), edge(this.cw), edge(this.ch), edge(this.ch)];
     Object.assign(el.style, {
-      left: `${box.c * this.cw + gap / 2}px`,
-      top: `${box.r * this.ch + gap / 2}px`,
-      width: `${box.w * this.cw - gap}px`,
-      height: `${box.h * this.ch - gap}px`,
+      left: `${box.c * this.cw + l}px`,
+      top: `${box.r * this.ch + t}px`,
+      width: `${box.w * this.cw - l - r}px`,
+      height: `${box.h * this.ch - t - b}px`,
     });
+    el.style.setProperty("--tilt", `${rand(-0.7, 0.7).toFixed(2)}deg`);
     return el;
   }
 
