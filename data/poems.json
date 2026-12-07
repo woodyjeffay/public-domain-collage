@@ -3,7 +3,7 @@
     1928,
     1930
   ],
-  "collected": "2026-11-30",
+  "collected": "2026-12-07",
   "texts": [
     {
       "text": "I heard the harp of Alfred\nAs I went o'er the downs,\nWhen thorn-trees stood at even\nLike monks in dusky gowns…",
@@ -67,6 +67,27 @@
       "author": "Robert Ervin Howard",
       "year": 1928,
       "link": "https://en.wikisource.org/wiki/Kid_Lavigne_is_Dead"
+    },
+    {
+      "text": "When sunbeams forth from Cancer pour,\nAnd sings the nightingale no more,\nIn Czarny Las, Sobotka fires\nWere lighted, as the time requires.",
+      "title": "St. John's Eve",
+      "author": "Jan Kochanowski",
+      "year": 1928,
+      "link": "https://en.wikisource.org/wiki/St._John's_Eve_(Kochanowski)"
+    },
+    {
+      "text": "And I, though I desired to smile,\nCould scarcely my sad thoughts beguile\nWith cheer, because where’er I be,\nMy heart doth always yearn for thee.",
+      "title": "St. John's Eve",
+      "author": "Jan Kochanowski",
+      "year": 1928,
+      "link": "https://en.wikisource.org/wiki/St._John's_Eve_(Kochanowski)"
+    },
+    {
+      "text": "The sun, which now is in the east,\nIts daily journey would have ceased\nBefore my voice could utter all\nThe village joys both great and small.",
+      "title": "St. John's Eve",
+      "author": "Jan Kochanowski",
+      "year": 1928,
+      "link": "https://en.wikisource.org/wiki/St._John's_Eve_(Kochanowski)"
     },
     {
       "text": "I marched with Alfred when he thundered forth\nTo break the crimson standards of the Dane;\nI saw the galleys looming in the north\nAnd heard the oar-locks and the sword's refrain.",
@@ -160,27 +181,6 @@
       "link": "https://en.wikisource.org/wiki/Fair_Western_Land"
     },
     {
-      "text": "Ye that see in darkness\nWhen the moon is drowned\nIn the coiling fen-mist\nFar along the ground…",
-      "title": "Nyctalops",
-      "author": "Clark Ashton Smith",
-      "year": 1929,
-      "link": "https://en.wikisource.org/wiki/Nyctalops"
-    },
-    {
-      "text": "We have seen the crystal\nOf dead Medusa's tears.\nWe have watched the undines\nThat wane in stagnant weirs…",
-      "title": "Nyctalops",
-      "author": "Clark Ashton Smith",
-      "year": 1929,
-      "link": "https://en.wikisource.org/wiki/Nyctalops"
-    },
-    {
-      "text": "We have seen fair colors\nThat dwell not in the light—\nIntenser gold and iris\nOccult and recondite…",
-      "title": "Nyctalops",
-      "author": "Clark Ashton Smith",
-      "year": 1929,
-      "link": "https://en.wikisource.org/wiki/Nyctalops"
-    },
-    {
       "text": "Orchid, jasmine and heliotrope\nScent the gloom where the dead men grope.",
       "title": "A Lady's Chamber",
       "author": "Robert Ervin Howard",
@@ -200,6 +200,27 @@
       "author": "Robert Ervin Howard",
       "year": 1929,
       "link": "https://en.wikisource.org/wiki/A_Lady's_Chamber"
+    },
+    {
+      "text": "Ye that see in darkness\nWhen the moon is drowned\nIn the coiling fen-mist\nFar along the ground…",
+      "title": "Nyctalops",
+      "author": "Clark Ashton Smith",
+      "year": 1929,
+      "link": "https://en.wikisource.org/wiki/Nyctalops"
+    },
+    {
+      "text": "We have seen the crystal\nOf dead Medusa's tears.\nWe have watched the undines\nThat wane in stagnant weirs…",
+      "title": "Nyctalops",
+      "author": "Clark Ashton Smith",
+      "year": 1929,
+      "link": "https://en.wikisource.org/wiki/Nyctalops"
+    },
+    {
+      "text": "We have seen fair colors\nThat dwell not in the light—\nIntenser gold and iris\nOccult and recondite…",
+      "title": "Nyctalops",
+      "author": "Clark Ashton Smith",
+      "year": 1929,
+      "link": "https://en.wikisource.org/wiki/Nyctalops"
     },
     {
       "text": "The Black Prince scowled above his lance, and wrath in his hot eyes lay,\n\"I would rather you rode with the spears of France and not at my side today.\n\"A man may parry an open blow, but I know not where to fend…",
