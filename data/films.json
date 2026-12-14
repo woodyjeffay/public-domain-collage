@@ -3,7 +3,7 @@
     1928,
     1930
   ],
-  "collected": "2026-11-30",
+  "collected": "2026-12-14",
   "films": [
     {
       "title": "Accident",
@@ -58,15 +58,6 @@
       "src": "https://archive.org/download/feed-em-and-weep_1928/feed-em-and-weep_1928.ia.mp4",
       "link": "https://archive.org/details/feed-em-and-weep_1928",
       "wikidata": "http://www.wikidata.org/entity/Q3067965"
-    },
-    {
-      "title": "Flying Elephants",
-      "author": "Frank Butler",
-      "year": 1928,
-      "length": 1087,
-      "src": "https://archive.org/download/flying-elephants_1928/flying-elephants_1928.ia.mp4",
-      "link": "https://archive.org/details/flying-elephants_1928",
-      "wikidata": "http://www.wikidata.org/entity/Q919331"
     },
     {
       "title": "Ghosts Before Breakfast",
@@ -130,6 +121,15 @@
       "src": "https://archive.org/download/ltoile-de-mer-aka-the-starfish_1928/ltoile-de-mer-aka-the-starfish_1928.ia.mp4",
       "link": "https://archive.org/details/ltoile-de-mer-aka-the-starfish_1928",
       "wikidata": "http://www.wikidata.org/entity/Q3820137"
+    },
+    {
+      "title": "Pass the Gravy",
+      "author": "Leo McCarey",
+      "year": 1928,
+      "length": 1479,
+      "src": "https://archive.org/download/pass-the-gravy_1928/pass-the-gravy_1928.ia.mp4",
+      "link": "https://archive.org/details/pass-the-gravy_1928",
+      "wikidata": "http://www.wikidata.org/entity/Q2026518"
     },
     {
       "title": "Playin' Hookey",
@@ -303,6 +303,15 @@
       "wikidata": "http://www.wikidata.org/entity/Q2025578"
     },
     {
+      "title": "The Wedding March",
+      "author": "Erich von Stroheim",
+      "year": 1928,
+      "length": 6564,
+      "src": "https://archive.org/download/ErichVonStroheimsTheWeddingMarch1928/WeddingMarchmuet_512kb.mp4",
+      "link": "https://archive.org/details/ErichVonStroheimsTheWeddingMarch1928",
+      "wikidata": "http://www.wikidata.org/entity/Q1713338"
+    },
+    {
       "title": "The Wind",
       "author": "Victor Sjöström",
       "year": 1928,
@@ -406,8 +415,8 @@
       "author": "Harry Edwards",
       "year": 1929,
       "length": 1097,
-      "src": "https://archive.org/download/SennettsClunkedOnTheCornerJohnnyBurkeThelmaHillCarmelitaGeraghty_201710/Sennett's%20Clunked%20On%20The%20Corner%20~%20Johnny%20Burke%20Thelma%20Hill%20Carmelita%20Geraghty.mp4",
-      "link": "https://archive.org/details/SennettsClunkedOnTheCornerJohnnyBurkeThelmaHillCarmelitaGeraghty_201710",
+      "src": "https://archive.org/download/SennettsClunkedOnTheCornerJohnnyBurkeThelmaHillCarmelitaGeraghty/Sennett's%20Clunked%20On%20The%20Corner%20~%20Johnny%20Burke%20Thelma%20Hill%20Carmelita%20Geraghty.mp4",
+      "link": "https://archive.org/details/SennettsClunkedOnTheCornerJohnnyBurkeThelmaHillCarmelitaGeraghty",
       "wikidata": "http://www.wikidata.org/entity/Q132858882"
     },
     {
@@ -555,6 +564,15 @@
       "wikidata": "http://www.wikidata.org/entity/Q12126656"
     },
     {
+      "title": "Painted Faces",
+      "author": "Albert S. Rogell",
+      "year": 1929,
+      "length": 4175,
+      "src": "https://archive.org/download/PaintedFaces/PaintedFaces.mp4",
+      "link": "https://archive.org/details/PaintedFaces",
+      "wikidata": "http://www.wikidata.org/entity/Q20092481"
+    },
+    {
       "title": "Paris Bound",
       "author": "Edward H. Griffith",
       "year": 1929,
@@ -631,8 +649,8 @@
       "author": "Mack Sennett",
       "year": 1929,
       "length": 1173,
-      "src": "https://archive.org/download/TheBillSpragueCollectionTheBeesBuzz/The%20Bill%20Sprague%20Collection%20-The%20Bees%20Buzz.mp4",
-      "link": "https://archive.org/details/TheBillSpragueCollectionTheBeesBuzz",
+      "src": "https://archive.org/download/TheBillSpragueCollectionTheBeesBuzz_201708/The%20Bill%20Sprague%20Collection%20-The%20Bees%20Buzz.mp4",
+      "link": "https://archive.org/details/TheBillSpragueCollectionTheBeesBuzz_201708",
       "wikidata": "http://www.wikidata.org/entity/Q7716294"
     },
     {
@@ -838,8 +856,8 @@
       "author": "Jean Vigo",
       "year": 1930,
       "length": 1371,
-      "src": "https://archive.org/download/AProposDeNice/A.Propos.de.Nice.Jean.Vigo_512kb.mp4",
-      "link": "https://archive.org/details/AProposDeNice",
+      "src": "https://archive.org/download/A_propos_de_Nice/A.Propos.De.Nice-Jean.Vigo-1930.avi_512kb.mp4",
+      "link": "https://archive.org/details/A_propos_de_Nice",
       "wikidata": "http://www.wikidata.org/entity/Q261817"
     },
     {
@@ -988,7 +1006,7 @@
     },
     {
       "title": "Fairground People",
-      "author": "Alwin Elling",
+      "author": "Karel Lamač",
       "year": 1930,
       "length": 5095,
       "src": "https://archive.org/download/die-vom-rummelplatz-1930/Die%20vom%20Rummelplatz%20-%20(1930).mp4",
@@ -1114,7 +1132,7 @@
     },
     {
       "title": "Ladies in Love",
-      "author": "Edgar Lewis",
+      "author": "Melville Shyer",
       "year": 1930,
       "length": 3900,
       "src": "https://archive.org/download/LadiesInLove1930/1930LadiesInLove.mp4",
@@ -1135,8 +1153,8 @@
       "author": "Josef von Sternberg",
       "year": 1930,
       "length": 5537,
-      "src": "https://archive.org/download/morocco-30-1538596735589/Morocco_30-1538596735589.ia.mp4",
-      "link": "https://archive.org/details/morocco-30-1538596735589",
+      "src": "https://archive.org/download/morocco_202108/Morocco.mp4",
+      "link": "https://archive.org/details/morocco_202108",
       "wikidata": "http://www.wikidata.org/entity/Q577754"
     },
     {
@@ -1186,7 +1204,7 @@
     },
     {
       "title": "People on Sunday",
-      "author": "Fred Zinnemann",
+      "author": "Robert Siodmak",
       "year": 1930,
       "length": 4425,
       "src": "https://archive.org/download/peopleOnSundaymenschenAmSonntag1930/PeopleOnSunday1930.mp4",
@@ -1201,6 +1219,15 @@
       "src": "https://archive.org/download/raffles-1930/Raffles%20(1930)%20.mp4",
       "link": "https://archive.org/details/raffles-1930",
       "wikidata": "http://www.wikidata.org/entity/Q1671105"
+    },
+    {
+      "title": "Reaching for the Moon",
+      "author": "Edmund Goulding",
+      "year": 1930,
+      "length": 3979,
+      "src": "https://archive.org/download/ReachingForTheMoondecember291930/ReachingForTheMoon-1930-douglasFairbanksBebeDanielsEdwardEverettHortonBingCrosby.mp4",
+      "link": "https://archive.org/details/ReachingForTheMoondecember291930",
+      "wikidata": "http://www.wikidata.org/entity/Q7300225"
     },
     {
       "title": "Roadhouse Nights",
@@ -1237,6 +1264,15 @@
       "src": "https://archive.org/download/shadow-of-the-law/Shadow%20of%20the%20Law.mp4",
       "link": "https://archive.org/details/shadow-of-the-law",
       "wikidata": "http://www.wikidata.org/entity/Q7460679"
+    },
+    {
+      "title": "Shadow Ranch",
+      "author": "Louis King",
+      "year": 1930,
+      "length": 3643,
+      "src": "https://archive.org/download/ShadowRanch1930-BuckJones/Buck_jonesInShadow_ranch_1930_512kb.mp4",
+      "link": "https://archive.org/details/ShadowRanch1930-BuckJones",
+      "wikidata": "http://www.wikidata.org/entity/Q7460585"
     },
     {
       "title": "Sin Takes a Holiday",
